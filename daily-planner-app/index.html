@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DayFlow — Your Daily Planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗓️</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🗓️</span>
+      <span class="brand-name">DayFlow</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" data-view="schedule">
+        <span class="nav-icon">🕒</span> Schedule
+      </button>
+      <button class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙️</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="notif-toggle" class="notif-btn">
+        <span id="notif-icon">🔔</span> <span id="notif-label">Enable Reminders</span>
+      </button>
+      <p class="sidebar-note">Get notified the moment a task is due.</p>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div>
+        <h1 id="greeting">Good day</h1>
+        <p id="today-date" class="subtle"></p>
+      </div>
+      <div class="clock-box">
+        <span id="live-clock">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- Motivation banner -->
+    <section class="motivation-card" id="motivation-card">
+      <span class="quote-mark">“</span>
+      <p id="quote-text">Loading today's motivation...</p>
+      <span id="quote-author" class="quote-author"></span>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Tasks Today</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-done">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="stat-pending">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-card progress-card">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" width="64" height="64">
+            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+            <circle class="ring-fg" id="progress-ring-fg" cx="32" cy="32" r="26"></circle>
+          </svg>
+          <span id="stat-percent" class="ring-percent">0%</span>
+        </div>
+        <span class="stat-label">Day Progress</span>
+      </div>
+    </section>
+
+    <!-- Add task -->
+    <section class="add-task-card">
+      <h2>Add to your day</h2>
+      <form id="task-form" class="task-form">
+        <input type="text" id="task-title" placeholder="What do you need to do?" required maxlength="120" />
+        <input type="time" id="task-time" required />
+        <select id="task-priority">
+          <option value="high">High Priority</option>
+          <option value="medium" selected>Medium Priority</option>
+          <option value="low">Low Priority</option>
+        </select>
+        <select id="task-category">
+          <option value="work">💼 Work</option>
+          <option value="personal">🏠 Personal</option>
+          <option value="health">💪 Health</option>
+          <option value="learning">📚 Learning</option>
+          <option value="other">✨ Other</option>
+        </select>
+        <button type="submit" class="btn-primary">+ Add Task</button>
+      </form>
+    </section>
+
+    <!-- Schedule -->
+    <section class="schedule-section">
+      <div class="schedule-header">
+        <h2>Today's Schedule</h2>
+        <div class="schedule-actions">
+          <button id="clear-done" class="btn-ghost">Clear completed</button>
+          <button id="clear-all" class="btn-ghost danger">Clear all</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon">✅</span>
+        <p>Nothing scheduled yet. Add your first task above and take charge of your day.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
