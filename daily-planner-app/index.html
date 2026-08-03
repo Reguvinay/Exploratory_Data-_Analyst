@@ -22,8 +22,11 @@
       <button class="nav-item active" data-view="dashboard">
         <span class="nav-icon">📊</span> Dashboard
       </button>
-      <button class="nav-item" data-view="schedule">
-        <span class="nav-icon">🕒</span> Schedule
+      <button class="nav-item" data-view="timer">
+        <span class="nav-icon">⏱️</span> Focus Timer
+      </button>
+      <button class="nav-item" data-view="notepad">
+        <span class="nav-icon">📝</span> Notepad
       </button>
       <button class="nav-item" data-view="settings">
         <span class="nav-icon">⚙️</span> Settings
@@ -31,6 +34,10 @@
     </nav>
 
     <div class="sidebar-footer">
+      <div class="mini-timer" id="mini-timer" hidden>
+        <span id="mini-timer-time">25:00</span>
+        <span id="mini-timer-label" class="mini-timer-label">Focus running</span>
+      </div>
       <button id="notif-toggle" class="notif-btn">
         <span id="notif-icon">🔔</span> <span id="notif-label">Enable Reminders</span>
       </button>
@@ -52,78 +59,193 @@
       </div>
     </header>
 
-    <!-- Motivation banner -->
-    <section class="motivation-card" id="motivation-card">
-      <span class="quote-mark">“</span>
-      <p id="quote-text">Loading today's motivation...</p>
-      <span id="quote-author" class="quote-author"></span>
-    </section>
+    <!-- Dashboard view -->
+    <div class="view active" id="view-dashboard">
 
-    <!-- Stats -->
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-value" id="stat-total">0</span>
-        <span class="stat-label">Tasks Today</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-value" id="stat-done">0</span>
-        <span class="stat-label">Completed</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-value" id="stat-pending">0</span>
-        <span class="stat-label">Pending</span>
-      </div>
-      <div class="stat-card progress-card">
-        <div class="progress-ring-wrap">
-          <svg class="progress-ring" width="64" height="64">
-            <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-            <circle class="ring-fg" id="progress-ring-fg" cx="32" cy="32" r="26"></circle>
-          </svg>
-          <span id="stat-percent" class="ring-percent">0%</span>
+      <!-- Motivation banner -->
+      <section class="motivation-card" id="motivation-card">
+        <span class="quote-mark">“</span>
+        <p id="quote-text">Loading today's motivation...</p>
+        <span id="quote-author" class="quote-author"></span>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Tasks Today</span>
         </div>
-        <span class="stat-label">Day Progress</span>
-      </div>
-    </section>
-
-    <!-- Add task -->
-    <section class="add-task-card">
-      <h2>Add to your day</h2>
-      <form id="task-form" class="task-form">
-        <input type="text" id="task-title" placeholder="What do you need to do?" required maxlength="120" />
-        <input type="time" id="task-time" required />
-        <select id="task-priority">
-          <option value="high">High Priority</option>
-          <option value="medium" selected>Medium Priority</option>
-          <option value="low">Low Priority</option>
-        </select>
-        <select id="task-category">
-          <option value="work">💼 Work</option>
-          <option value="personal">🏠 Personal</option>
-          <option value="health">💪 Health</option>
-          <option value="learning">📚 Learning</option>
-          <option value="other">✨ Other</option>
-        </select>
-        <button type="submit" class="btn-primary">+ Add Task</button>
-      </form>
-    </section>
-
-    <!-- Schedule -->
-    <section class="schedule-section">
-      <div class="schedule-header">
-        <h2>Today's Schedule</h2>
-        <div class="schedule-actions">
-          <button id="clear-done" class="btn-ghost">Clear completed</button>
-          <button id="clear-all" class="btn-ghost danger">Clear all</button>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-done">0</span>
+          <span class="stat-label">Completed</span>
         </div>
-      </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-pending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-card progress-card">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" width="64" height="64">
+              <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+              <circle class="ring-fg" id="progress-ring-fg" cx="32" cy="32" r="26"></circle>
+            </svg>
+            <span id="stat-percent" class="ring-percent">0%</span>
+          </div>
+          <span class="stat-label">Day Progress</span>
+        </div>
+      </section>
 
-      <ul id="task-list" class="task-list"></ul>
+      <!-- Add task -->
+      <section class="add-task-card">
+        <h2>Add to your day</h2>
+        <form id="task-form" class="task-form">
+          <input type="text" id="task-title" placeholder="What do you need to do?" required maxlength="120" />
+          <input type="time" id="task-time" required />
+          <select id="task-priority">
+            <option value="high">High Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+          <select id="task-category">
+            <option value="work">💼 Work</option>
+            <option value="personal">🏠 Personal</option>
+            <option value="health">💪 Health</option>
+            <option value="learning">📚 Learning</option>
+            <option value="other">✨ Other</option>
+          </select>
+          <button type="submit" class="btn-primary">+ Add Task</button>
+        </form>
+      </section>
 
-      <div id="empty-state" class="empty-state">
-        <span class="empty-icon">✅</span>
-        <p>Nothing scheduled yet. Add your first task above and take charge of your day.</p>
-      </div>
-    </section>
+      <!-- Schedule -->
+      <section class="schedule-section">
+        <div class="schedule-header">
+          <h2>Today's Schedule</h2>
+          <div class="schedule-actions">
+            <button id="clear-done" class="btn-ghost">Clear completed</button>
+            <button id="clear-all" class="btn-ghost danger">Clear all</button>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list"></ul>
+
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon">✅</span>
+          <p>Nothing scheduled yet. Add your first task above and take charge of your day.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Focus Timer view -->
+    <div class="view" id="view-timer">
+      <section class="timer-layout">
+
+        <div class="timer-card">
+          <div class="timer-modes">
+            <button class="mode-btn active" data-mode="focus">Focus</button>
+            <button class="mode-btn" data-mode="short">Short Break</button>
+            <button class="mode-btn" data-mode="long">Long Break</button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" width="260" height="260" viewBox="0 0 260 260">
+              <circle class="timer-ring-bg" cx="130" cy="130" r="115"></circle>
+              <circle class="timer-ring-fg" id="timer-ring-fg" cx="130" cy="130" r="115"></circle>
+            </svg>
+            <div class="timer-center">
+              <span id="timer-display">25:00</span>
+              <span id="timer-status" class="timer-status">Ready to focus</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="timer-reset" class="btn-ghost" title="Reset">↺ Reset</button>
+            <button id="timer-toggle" class="btn-primary btn-large">▶ Start</button>
+            <button id="timer-skip" class="btn-ghost" title="Skip to next">Skip ⏭</button>
+          </div>
+        </div>
+
+        <div class="timer-side">
+          <div class="side-card">
+            <h3>Today's Focus Sessions</h3>
+            <span class="side-big-stat" id="pomodoro-count">0</span>
+            <p class="subtle">Pomodoros completed today</p>
+          </div>
+          <div class="side-card">
+            <h3>How it works</h3>
+            <ul class="how-list">
+              <li>Work in focused, uninterrupted <strong>25-minute</strong> sprints.</li>
+              <li>Take a <strong>5-minute</strong> break after each session.</li>
+              <li>Every 4th session, take a longer <strong>15-minute</strong> break.</li>
+              <li>Durations are adjustable in Settings.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- Notepad view -->
+    <div class="view" id="view-notepad">
+      <section class="notepad-card">
+        <div class="notepad-header">
+          <h2>📝 Plans &amp; Notes</h2>
+          <div class="notepad-meta">
+            <span id="notepad-status" class="notepad-status">Saved</span>
+            <span id="notepad-wordcount" class="notepad-wordcount">0 words</span>
+          </div>
+        </div>
+        <textarea id="notepad" class="notepad-textarea" placeholder="Write today's plans, ideas, and notes here. Everything is saved automatically as you type..."></textarea>
+        <div class="notepad-footer">
+          <button id="notepad-clear" class="btn-ghost danger">Clear notes</button>
+          <span class="subtle" id="notepad-updated"></span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Settings view -->
+    <div class="view" id="view-settings">
+      <section class="settings-card">
+        <h2>Preferences</h2>
+
+        <div class="settings-row">
+          <div>
+            <h4>Appearance</h4>
+            <p class="subtle">Switch between dark and light interface.</p>
+          </div>
+          <button id="theme-toggle" class="btn-ghost">🌙 Dark Mode</button>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <h4>Task Reminders</h4>
+            <p class="subtle">Browser notifications when a task is due.</p>
+          </div>
+          <button id="notif-toggle-settings" class="btn-ghost">🔔 Enable</button>
+        </div>
+
+        <div class="settings-row settings-row-col">
+          <div>
+            <h4>Focus Timer Durations (minutes)</h4>
+            <p class="subtle">Customize your Pomodoro session lengths.</p>
+          </div>
+          <div class="duration-inputs">
+            <label>Focus <input type="number" id="dur-focus" min="1" max="180" value="25" /></label>
+            <label>Short Break <input type="number" id="dur-short" min="1" max="60" value="5" /></label>
+            <label>Long Break <input type="number" id="dur-long" min="1" max="90" value="15" /></label>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <h4>Reset Data</h4>
+            <p class="subtle">Permanently clear all tasks, notes, and session history.</p>
+          </div>
+          <button id="reset-data" class="btn-ghost danger">Clear all data</button>
+        </div>
+      </section>
+    </div>
 
   </main>
 </div>
